@@ -1,445 +1,4 @@
-local str = "d3b34521ffde9904b7d17672a9d61c76";
-local str2 = "8.0";
-local str3 = "https://banana-hub.xyz" .. "/api/v8/check";
-local _pcall = pcall;
-local _type = type;
-local _tostring = tostring;
-local _tonumber = tonumber;
-local _getmetatable = getmetatable;
-local _rawget = rawget;
-local string_byte = string.byte;
-local string_char = string.char;
-local string_format = string.format;
-local string_sub = string.sub;
-local string_rep = string.rep;
-local table_concat = table.concat;
-local math_floor = math.floor;
-local math_random = math.random;
-local os_clock = os.clock;
-local os_time = os.time;
-local flag = _type(islclosure) == "function" and islclosure or nil;
-local flag2 = debug and _type(debug.info) == "function" and debug.info or nil;
-local flag3 = _type(getgenv) == "function" and getgenv() or _G;
-local flag4 = false;
-local fn = function()
-	flag4 = true;
-	while true do
-	end;
-end;
-local fn2 = function(arg)
-	_pcall(function()
-		if game then
-			local Players = game:GetService("Players");
-			if Players then
-				local localPlayer = Players.LocalPlayer;
-				if localPlayer then
-					localPlayer:Kick(arg or "[Chuoi Hub] Whitelist authorization failed.");
-				end;
-			end;
-		end;
-	end);
-	return false;
-end;
-local flag5 = false;
 local n = 0;
-local str4 = "Failed to connect to whitelist server.";
-local fn3 = function()
-	if flag4 then
-		fn();
-	end;
-	if flag5 == true then return true; end;
-	return fn2(str4);
-end;
-local fn4 = function(arg)
-	if _type(arg) ~= "function" or flag and flag(arg) then
-		return false;
-	elseif not flag2 then
-		return true;
-	end;
-	local v, v2 = _pcall(flag2, arg, "s");
-	if not v or v2 == "[C]" then return true; end;
-	return false;
-end;
-local tbl = { _pcall, _tostring, _type, _getmetatable, _rawget, string_byte, string_char, string_format, string_sub, math_floor };
-for _i = 1, #tbl do
-	if not fn4(tbl[_i]) then
-		fn();
-	end;
-end;
-local flag6 = syn and _type(syn.request) == "function" and syn.request or http and _type(http.request) == "function" and http.request or fluxus and _type(fluxus.request) == "function" and fluxus.request or _type(http_request) == "function" and http_request or _type(request) == "function" and request;
-if not flag6 then return fn2("Executor does not support HTTP requests."); end;
-if flag and flag(flag6) then
-	fn();
-end;
-local v = flag3.Key or _G.Key;
-if _type(v) ~= "string" or #v ~= 24 and #v ~= 32 then
-	return fn2("Please provide a valid Key.");
-end;
-local str5 = "ae3987185818039af0cea8f23a8882f8a397b04b9bc3d22b38db3d0319878608";
-_type(str5);
-if #str5 < 16 then return fn2("Whitelist client secret is not configured."); end;
-local bit32_band = bit32.band;
-local bit32_bor = bit32.bor;
-local bit32_bxor = bit32.bxor;
-local bit32_bnot = bit32.bnot;
-local bit32_rrotate = bit32.rrotate;
-local bit32_rshift = bit32.rshift;
-local tbl2 = {
-	0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5,
-	0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174,
-	0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA,
-	0x983E5152, 0xA831C66D, 0xB00327C8, 0xBF597FC7, 0xC6E00BF3, 0xD5A79147, 0x06CA6351, 0x14292967,
-	0x27B70A85, 0x2E1B2138, 0x4D2C6DFC, 0x53380D13, 0x650A7354, 0x766A0ABB, 0x81C2C92E, 0x92722C85,
-	0xA2BFE8A1, 0xA81A664B, 0xC24B8B70, 0xC76C51A3, 0xD192E819, 0xD6990624, 0xF40E3585, 0x106AA070,
-	0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A, 0x5B9CCA4F, 0x682E6FF3,
-	0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2,
-};
-local fn5 = function(arg)
-	return string_char(math_floor(arg / 0x01000000) % 256, math_floor(arg / 0x10000) % 256, math_floor(arg / 256) % 256, arg % 256);
-end;
-local fn6 = function(arg)
-	local n2 = #arg;
-	local n3 = (55 - n2 % 64 + 64) % 64;
-	local n4 = n2 * 8;
-	local v2 = math_floor(n4 / 0x100000000);
-	local str6 = arg .. "\128" .. string_rep("\0", n3) .. fn5(v2) .. fn5(n4 % 0x100000000);
-	local tbl3 = {};
-	local n5 = 0x6A09E667;
-	local n6 = 0xBB67AE85;
-	local n7 = 0x3C6EF372;
-	local n8 = 0xA54FF53A;
-	local n9 = 0x510E527F;
-	local n10 = 0x9B05688C;
-	local n11 = 0x1F83D9AB;
-	local n12 = 0x5BE0CD19;
-	for _i = 1, #str6, 64 do
-		for _i2 = 0, 15 do
-			local n13 = _i + _i2 * 4;
-			local v3, v4, v5, v7 = string_byte(str6, n13, n13 + 3);
-			tbl3[_i2 + 1] = v3 * 0x01000000 + v4 * 0x10000 + v5 * 256 + v7;
-		end;
-		for _i2 = 17, 64 do
-			local v3 = tbl3[_i2 - 15];
-			local v4 = tbl3[_i2 - 2];
-			local v5 = bit32_bxor(bit32_bxor(bit32_rrotate(v3, 7), bit32_rrotate(v3, 18)), bit32_rshift(v3, 3));
-			local v7 = bit32_bxor(bit32_rrotate(v4, 17), bit32_rrotate(v4, 19));
-			tbl3[_i2] = (tbl3[_i2 - 16] + v5 + tbl3[_i2 - 7] + bit32_bxor(v7, bit32_rshift(v4, 10))) % 0x100000000;
-		end;
-		local v3 = n9;
-		local v4 = n10;
-		local v5 = n11;
-		local v7 = n12;
-		local n13 = n5;
-		local v8 = n6;
-		local v9 = n7;
-		local v10 = n8;
-		for _i2 = 1, 64 do
-			local v11 = bit32_bxor(bit32_rrotate(v3, 6), bit32_rrotate(v3, 11));
-			local v12 = tbl2[_i2];
-			local n14 = (v7 + bit32_bxor(v11, bit32_rrotate(v3, 25)) + bit32_bxor(bit32_band(v3, v4), bit32_band(bit32_bnot(v3), v5)) + v12 + tbl3[_i2]) % 0x100000000;
-			local n15 = bit32_bxor(bit32_bxor(bit32_rrotate(n13, 2), bit32_rrotate(n13, 13)), bit32_rrotate(n13, 22)) + bit32_bxor(bit32_bxor(bit32_band(n13, v8), bit32_band(n13, v9)), bit32_band(v8, v9));
-			local n16 = (v10 + n14) % 0x100000000;
-			v7 = v5;
-			v10 = v9;
-			v5 = v4;
-			v9 = v8;
-			v4 = v3;
-			v8 = n13;
-			v3 = n16;
-			n13 = (n14 + n15 % 0x100000000) % 0x100000000;
-		end;
-		n5 = (n5 + n13) % 0x100000000;
-		n6 = (n6 + v8) % 0x100000000;
-		n7 = (n7 + v9) % 0x100000000;
-		n8 = (n8 + v10) % 0x100000000;
-		n9 = (n9 + v3) % 0x100000000;
-		n10 = (n10 + v4) % 0x100000000;
-		n11 = (n11 + v5) % 0x100000000;
-		n12 = (n12 + v7) % 0x100000000;
-	end;
-	return fn5(n5) .. fn5(n6) .. fn5(n7) .. fn5(n8) .. fn5(n9) .. fn5(n10) .. fn5(n11) .. fn5(n12);
-end;
-local fn7 = function(arg)
-	local tbl3 = {};
-	for _i = 1, #arg do
-		tbl3[_i] = string_format("%02x", string_byte(arg, _i));
-	end;
-	return table_concat(tbl3);
-end;
-local fn8 = function(arg, arg2)
-	if #arg > 64 then
-		arg = fn6(arg) or arg;
-	end;
-	if #arg < 64 then
-		arg ..= string_rep("\0", 64 - #arg);
-	end;
-	local tbl3 = {};
-	local tbl4 = {};
-	for _i = 1, 64 do
-		local v2 = string_byte(arg, _i);
-		tbl3[_i] = string_char(bit32_bxor(v2, 54));
-		tbl4[_i] = string_char(bit32_bxor(v2, 92));
-	end;
-	return fn7(fn6(table_concat(tbl4) .. fn6(table_concat(tbl3) .. arg2)));
-end;
-local fn9 = function(arg, arg2)
-	if _type(arg) ~= "string" or _type(arg2) ~= "string" or #arg ~= #arg2 then
-		return false;
-	end;
-	local n2 = 0;
-	for _i = 1, #arg do
-		n2 = bit32_bor(n2, bit32_bxor(string_byte(arg, _i), string_byte(arg2, _i)));
-	end;
-	return n2 == 0;
-end;
-local fn10 = function(arg)
-	return "\"" .. arg:gsub("[\\\"\0-\31]", function(arg2)
-		if arg2 == "\\" then
-			return "\\\\";
-		elseif arg2 == "\"" then
-			return "\\\"";
-		end;
-		return string_format("\\u%04x", string_byte(arg2));
-	end) .. "\"";
-end;
-local fn11 = function(arg, arg2, arg3)
-	local v2 = fn10(arg);
-	local v3 = fn10(arg2);
-	return "{\"key\":" .. v2 .. ",\"nonce\":" .. v3 .. ",\"version\":" .. fn10(arg3) .. "}";
-end;
-local fn12 = function(arg)
-	if _type(arg) == "string" and #arg >= 2 and #arg <= 4096 then
-		local n2 = 1;
-		local n3 = #arg;
-		local fn13 = function()
-			while n2 <= n3 do
-				local v2 = string_byte(arg, n2);
-				if v2 ~= 32 and v2 ~= 9 and v2 ~= 10 and v2 ~= 13 then break; end;
-				n2 += 1;
-			end;
-		end;
-		local fn14 = function()
-			if string_byte(arg, n2) ~= 34 then return nil; end;
-			n2 += 1;
-			local tbl3 = {};
-			while true do
-				if n2 > n3 then return nil; end;
-				local v2 = string_byte(arg, n2);
-				if v2 == 34 then break; end;
-				if v2 == 92 then
-					n2 += 1;
-					if n3 < n2 then return nil; end;
-					local v3 = string_byte(arg, n2);
-					if v3 == 34 then
-						tbl3[#tbl3 + 1] = "\"";
-					elseif v3 == 92 then
-						tbl3[#tbl3 + 1] = "\\";
-					elseif v3 == 47 then
-						tbl3[#tbl3 + 1] = "/";
-					elseif v3 == 110 then
-						tbl3[#tbl3 + 1] = "\n";
-					elseif v3 == 114 then
-						tbl3[#tbl3 + 1] = "\r";
-					elseif v3 == 116 then
-						tbl3[#tbl3 + 1] = "\t";
-					elseif v3 == 117 then
-						local v4 = _tonumber(string_sub(arg, n2 + 1, n2 + 4), 16);
-						if not v4 then return nil; end;
-						local n4 = #tbl3 + 1;
-						if not (v4 < 128) then
-							tbl3[n4] = "?";
-							n2 += 4;
-							n2 += 1;
-							continue;
-						end;
-						tbl3[n4] = string_char(v4) or "?";
-						n2 += 4;
-					else
-						return nil;
-					end;
-				else
-					tbl3[#tbl3 + 1] = string_char(v2);
-				end;
-				n2 += 1;
-			end;
-			n2 += 1;
-			return table_concat(tbl3);
-		end;
-		local fn15 = function()
-			fn13();
-			local v2 = string_byte(arg, n2);
-			if v2 == 34 then
-				local v3 = fn14(bit32.bxor(0x14DFF68F, 0x0ED7C9AB));
-				return v3, v3 ~= nil;
-			elseif string_sub(arg, n2, n2 + 3) == "true" then
-				n2 += 4;
-				return true, true;
-			elseif string_sub(arg, n2, n2 + 4) == "false" then
-				n2 += 5;
-				return false, true;
-			elseif string_sub(arg, n2, n2 + 3) == "null" then
-				n2 += 4;
-				return nil, true;
-			end;
-			local v3 = n2;
-			if v2 == 45 then
-				n2 += 1;
-			end;
-			while n2 <= n3 do
-				local v4 = string_byte(arg, n2);
-				if not (v4 >= 48 and v4 <= 57) and v4 ~= 46 and v4 ~= 101 and v4 ~= 69 and v4 ~= 43
-					and v4 ~= 45
-				then
-					break;
-				end;
-				n2 += 1;
-			end;
-			local v4 = _tonumber(string_sub(arg, v3, n2 - 1));
-			if v4 ~= nil then return v4, true; end;
-			return nil, false;
-		end;
-		fn13();
-		if string_byte(arg, n2) == 123 then
-			n2 += 1;
-			local tbl3 = {};
-			fn13();
-			if string_byte(arg, n2) ~= 125 then
-				while true do
-					if n2 <= n3 then
-						fn13();
-						local v2 = fn14();
-						if v2 then
-							fn13();
-							if string_byte(arg, n2) ~= 58 then return nil; end;
-							n2 += 1;
-							local v3, v4 = fn15();
-							if v4 then
-								tbl3[v2] = v3;
-								fn13();
-								local v5 = string_byte(arg, n2);
-								if v5 ~= 125 then
-									if v5 ~= 44 then return nil; end;
-									n2 += 1;
-									continue;
-								end;
-								break;
-							end;
-							return nil;
-						end;
-					end;
-					return nil;
-				end;
-			end;
-			return tbl3;
-		end;
-	end;
-	return nil;
-end;
-local fn13 = function(arg)
-	return _type(arg) == "number" and arg > 0 and arg <= 0x1FFFFFFFFFFFFF and arg % 1 == 0;
-end;
-local fn14 = function()
-	local v2, v3 = _pcall(os_time);
-	if not v2 then return nil; end;
-	if fn13(v3) then return v3; end;
-	return nil;
-end;
-local fn15 = function(arg)
-	local str6 = _tostring({}) .. "|" .. _tostring(os_clock()) .. "|" .. _tostring(arg) .. "|" .. _tostring(math_random(1, 0x7FFFFFFF)) .. "|" .. _tostring(math_random(1, 0x7FFFFFFF));
-	return string_sub(fn7(fn6(str6)), 1, 32);
-end;
-local flag7 = _type(newproxy) == "function" and newproxy(true) or nil;
-local v2 = flag7 and _getmetatable(flag7);
-if v2 then
-	v2.__tostring = function()
-		fn();
-	end;
-end;
-local v3 = fn14();
-if not v3 then return fn2("Check your device clock and try again."); end;
-local v4 = fn15(v3);
-local v5 = fn11(v, v4, "8.0");
-local tbl3 = { Url = str3, Method = "POST", Headers = { ["Content-Type"] = "application/json" }, Body = v5 };
-if flag7 then
-	tbl3[flag7] = "v8";
-end;
-local v7 = os_clock();
-local flag8, v8 = _pcall(flag6, tbl3);
-local n2 = os_clock() - v7;
-flag8 = flag8 and _type(v8) == "table" and _getmetatable(v8) == nil and _rawget(v8, "Body");
-if flag4 then
-	fn();
-end;
-local str6;
-if n2 < 0.015 then
-	fn();
-	str6 = nil;
-elseif n2 > 15 then
-	str4 = "\197dyq\7e6ôG\168\141\170'9\142lM";
-	str4 = "Request timed out.";
-	str6 = nil;
-else
-	str6 = nil;
-	if _type(flag8) == "string" then
-		local v9 = fn12(flag8);
-		if _rawget(v8, "StatusCode") ~= 200 then
-			if v9 and _type(v9.message) == "string" then
-				str4 = "[Chuoi Hub] " .. v9.message;
-			end;
-			str6 = nil;
-		elseif v9 then
-			if v9.ok == true and v9.nonce == v4 and v9.ver == str2 and fn11(v, v9.nonce, v9.ver) == v5
-				and _type(v9.hwidHash) == "string" and #v9.hwidHash == 64
-			then
-				local v10;
-				local v11 = fn13(v9.ts);
-				if v11 then
-					local v12;
-					v11 = fn13(v9.exp);
-					if v11 and _type(v9.sig) == "string" and #v9.sig == 64 then
-						local v13 = fn8(str5, "banana-v8-fast-whitelist-v1" .. "|" .. v4 .. "|" .. v .. "|" .. v9.hwidHash .. "|" .. str2 .. "|" .. string_format("%.0f", v9.ts) .. "|" .. string_format("%.0f", v9.exp));
-						local v14 = fn14();
-						if v14 and not (v14 < v3) and not (v9.ts < v3 - 30) and not (v14 + 30 < v9.ts)
-							and not (v9.exp <= v9.ts) and not (v9.exp - v9.ts > 300) and not (v9.exp <= v14)
-						then
-							if fn9(v9.sig, v13) then
-								flag5 = true;
-								str6 = "route:mainbf" .. ":" .. str;
-							else
-								fn();
-								str6 = nil;
-							end;
-						else
-							str4 = "h\136\157u\236\0271j\175\164\2263]\173\162\187E\182M\136p\168\193:\160\23\216\221ʏ\225Ft\212@\21\247\3\244p\232\26\184\194\230m0\219\241H\226._\5-\127\186&\188\205m\130\150\20\24\223\5\250h\146\143\208e";
-							str4 = "Whitelist response expired or invalid. Check your device clock and retry.";
-							str6 = nil;
-						end;
-					else
-						if v9 and _type(v9.message) == "string" then
-							str4 = "[Chuoi Hub] " .. v9.message;
-						end;
-						str6 = nil;
-					end;
-				else
-					if v9 and _type(v9.message) == "string" then
-						str4 = "[Chuoi Hub] " .. v9.message;
-					end;
-					str6 = nil;
-				end;
-			else
-				if v9 and _type(v9.message) == "string" then
-					str4 = "[Chuoi Hub] " .. v9.message;
-				end;
-				str6 = nil;
-			end;
-		else
-			str6 = nil;
-		end;
-	end;
-end;
-_pcall(rawset, tbl3, "Body", nil);
-if flag5 ~= true then return fn2(str4); end;
-if fn3() ~= true then return false; end;
 if getgenv().__BF_LOADED then return getgenv().__BF_RESULT; end;
 pcall(setthreadidentity, 8);
 getgenv().__BF_BOOT_STAGE = "Before bootstrap";
@@ -1162,144 +721,6 @@ end, function()
 	end;
 	return requests or request;
 end, false);
-local fn16 = function(arg)
-	if not isfile("tropa_banana/audio.ogg") then
-		local response = game:HttpGet("https://github.com/kilavn/listbai/raw/refs/heads/main/tropa_banana.bin");
-		local v12 = assert(string.match(response, "^TROPA ([%d ]+)\n"), "clip hong");
-		local n4 = #v12 + 8;
-		local tbl4 = {};
-		for k in string.gmatch(v12, "%d+") do
-			tbl4[#tbl4 + 1] = string.sub(response, n4, n4 + k - 1);
-			n4 += k;
-		end;
-		assert(#tbl4 == 52 and n4 == #response + 1, "clip thieu");
-		if not isfolder("tropa_banana") then
-			makefolder("tropa_banana");
-		end;
-		for _i, v13 in ipairs(tbl4) do
-			local str8 = _i > 51 and "/audio.ogg" or string.format("/%02d.jpg", _i);
-			writefile("tropa_banana" .. str8, v13);
-		end;
-	end;
-	local tbl4 = {};
-	for _i = 1, 51 do
-		tbl4[_i] = getcustomasset(string.format("%s/%02d.jpg", "tropa_banana", _i));
-	end;
-	local fn17 = function(arg2, arg3, parent)
-		local instance = Instance.new(arg2);
-		for k, v12 in pairs(arg3) do
-			instance[k] = v12;
-		end;
-		instance.Parent = parent;
-		return instance;
-	end;
-	local v12 = fn17("ScreenGui", {
-		IgnoreGuiInset = true,
-		ScreenInsets = Enum.ScreenInsets.None,
-		DisplayOrder = 999999,
-		ResetOnSpawn = false,
-		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-	}, arg);
-	local v13 = fn17("Frame", {
-		Size = UDim2.new(1, 0, 1, 0),
-		BackgroundColor3 = Color3.fromRGB(0, 0, 0),
-		BorderSizePixel = 0,
-	}, v12);
-	local v14 = fn17("Frame", {
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(0.5, 0, 0.5, 0),
-		Size = UDim2.new(0.5, 0, 0.5, 0),
-		BackgroundTransparency = 1,
-	}, v13);
-	fn17("UIAspectRatioConstraint", { AspectRatio = 0.56140350877192979 }, v14);
-	local tbl5 = {
-		Size = UDim2.new(1, 0, 1, 0),
-		BackgroundTransparency = 1,
-		ImageRectSize = Vector2.new(256, 456),
-	};
-	local v15 = fn17("ImageLabel", tbl5, v14);
-	local v16 = fn17("ImageLabel", tbl5, v14);
-	local v17 = fn17("Sound", { SoundId = getcustomasset("tropa_banana/audio.ogg"), Volume = 1, Looped = true }, v12);
-	local renderStepped = game:GetService("RunService").RenderStepped;
-	renderStepped:Connect(function()
-		local v18 = math.min(math.floor(v17.TimePosition * 12), 405);
-		local n4 = v18 // 8;
-		local n5 = v18 % 8;
-		if v15.Image ~= tbl4[n4 + 1] then
-			local v19 = v15;
-			v15 = v16;
-			v16 = v19;
-			local v20 = v16;
-			local v21 = tbl4[(n4 + 1) % 51 + 1];
-			v15.Image = tbl4[n4 + 1];
-			v20.Image = v21;
-			local v22 = v16;
-			v15.ZIndex = 2;
-			v22.ZIndex = 1;
-		end;
-		v15.ImageRectOffset = Vector2.new(n5 % 4 * 256, n5 // 4 * 456);
-	end);
-	v17:Play();
-	task.spawn(function()
-		while v12.Parent do
-			pcall(function()
-				local v18 = UserSettings():GetService("UserGameSettings");
-				local VirtualInputManager = game:GetService("VirtualInputManager");
-				if not v18:InFullScreen() then
-					VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.F11, false, game);
-					VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.F11, false, game);
-					local v19 = os.clock();
-					while not v18:InFullScreen() and os.clock() - v19 < 0.5 do
-						task.wait();
-					end;
-				end;
-			end);
-			task.wait();
-		end;
-	end);
-	return v12;
-end;
-local ok, result = pcall(function()
-	local v12 = getgenv();
-	if not (v12.getexecutorgname or v12.Key == "90b3f4736b6894f591a00df4"
-		or identifyexecutor and identifyexecutor() == "Volt 1.3.18.6")
-	then
-		local tbl4 = { Url = "https://banana-hub.xyz/api/v8/check", Method = "GET" };
-		local flag11;
-		task.spawn(function()
-			local ok, result = pcall(v12.ExploitReq, tbl4);
-			flag11 = result or false;
-		end);
-		local v13 = os.clock();
-		while flag11 == nil and os.clock() - v13 < 3 do
-			task.wait();
-		end;
-		if type(flag11) ~= "table" then return false; end;
-		if not rawequal(flag11.Headers, tbl4) then
-			local ok, result = pcall(function()
-				return game:GetService("HttpService"):JSONDecode(flag11.Body);
-			end);
-			local flag12 = ok and type(result) == "table";
-			if flag12 then return result.ok == true; end;
-			return flag12;
-		end;
-	end;
-	return true;
-end);
-if ok and result then
-	getgenv().__BF_BOOT_WATCH = nil;
-	local CoreGui = game:GetService("CoreGui");
-	local CoreGui2 = typeof(gethui) == "function" and gethui() or CoreGui;
-	for _, v12 in ipairs({ CoreGui, CoreGui2 }) do
-		for _, v13 in ipairs(v12:GetChildren()) do
-			if v13 ~= CoreGui2 then
-				pcall(v13.Destroy, v13);
-			end;
-		end;
-	end;
-	pcall(fn16, CoreGui2);
-	return;
-end;
 if getgenv().LoadScript then return print("Double UI"); end;
 local n4 = game.PlaceId == 0x5B0E61F51B91 and 0x5B0E61F51B91 or 0x1BC052F13;
 getgenv().CheckPlaceId = n4;
@@ -1345,458 +766,20 @@ game:GetService("Players").LocalPlayer.Idled:connect(function()
 	wait(1);
 	vu:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame);
 end);
-BFBoot("Building glass UI")
-local v13 = (function()
-    local ui = {Options = {}}
-    local input = game:GetService("UserInputService")
-    local tween = game:GetService("TweenService")
-    local host = (typeof(gethui) == "function" and gethui()) or game.CoreGui
-    local rgb, dim, px = Color3.fromRGB, UDim2.new, UDim2.fromOffset
-    local ice, white, soft, deep = rgb(109,237,224), rgb(243,250,255), rgb(184,204,228), rgb(13,26,46)
-    local function make(class,parent,props)
-        local obj = Instance.new(class)
-        for key,value in pairs(props) do obj[key] = value end
-        obj.Parent = parent
-        return obj
-    end
-    local function screen(name)
-        local old = host:FindFirstChild(name)
-        if old then old:Destroy() end
-        return make("ScreenGui",host,{Name=name,ResetOnSpawn=false,DisplayOrder=80,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
-    end
-    local root, overlay = screen("Nousigi Hub GUI"), screen("Nousigi Hub Btn")
-    local function round(o,r)
-        make("UICorner",o,{CornerRadius=UDim.new(0,r)})
-        return o
-    end
-    local function edge(o,alpha)
-        make("UIStroke",o,{Color=white,Transparency=alpha,ApplyStrokeMode=Enum.ApplyStrokeMode.Border})
-    end
-    local function panel(parent,pos,size,color,alpha,r)
-        return round(make("Frame",parent,{Position=pos,Size=size,BorderSizePixel=0,BackgroundColor3=color,BackgroundTransparency=alpha}),r or 10)
-    end
-    local function label(parent,s,pos,size,fontSize,color,class)
-        local o = make(class or "TextLabel",parent,{Text=tostring(s or ""),Position=pos,Size=size,
-            BackgroundTransparency=1,BorderSizePixel=0,TextColor3=color or white,TextSize=fontSize,
-            Font=Enum.Font.GothamMedium,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left})
-        if o:IsA("TextButton") then o.AutoButtonColor=false end
-        if o:IsA("TextBox") then o.ClearTextOnFocus=false; o.PlaceholderColor3=soft end
-        return o
-    end
-    local function button(parent,s,pos,size,color)
-        local b=label(parent,s,pos,size,14,color,"TextButton")
-        b.TextXAlignment=Enum.TextXAlignment.Center
-        return round(b,8)
-    end
-    local function animate(o,props)
-        tween:Create(o,TweenInfo.new(.16,Enum.EasingStyle.Quad),props):Play()
-    end
-    local function stack(parent,gap)
-        return make("UIListLayout",parent,{Padding=UDim.new(0,gap),SortOrder=Enum.SortOrder.LayoutOrder})
-    end
-    local function scroll(parent,pos,size)
-        local s=make("ScrollingFrame",parent,{Position=pos,Size=size,CanvasSize=px(0,0),AutomaticCanvasSize=Enum.AutomaticSize.Y,
-            ScrollingDirection=Enum.ScrollingDirection.Y,BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,ScrollBarImageColor3=ice})
-        stack(s,7)
-        return s
-    end
-    local zero, full = px(0,0), dim(1,0,1,0)
-    local win=panel(root,dim(.5,0,.5,0),px(766,486),white,.10,20)
-    win.AnchorPoint=Vector2.new(.5,.5)
-    win.Active=true
-    edge(win,.55)
-    make("UIGradient",win,{Rotation=32,Color=ColorSequence.new({
-        ColorSequenceKeypoint.new(0,rgb(39,84,103)), ColorSequenceKeypoint.new(.46,deep),
-        ColorSequenceKeypoint.new(1,rgb(48,42,84))})})
-    local scale=make("UIScale",win,{Scale=1})
-    local function fit()
-        local v=root.AbsoluteSize
-        scale.Scale=math.clamp(math.min((v.X-18)/766,(v.Y-18)/486),.1,1)
-        win.Position=dim(.5,0,.5,0)
-    end
-    root:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
-    fit()
-    local head=panel(win,zero,dim(1,0,0,60),white,1)
-    head.Active=true
-    local mark=panel(head,px(16,13),px(34,34),ice,.82)
-    edge(mark,.72)
-    local glyph=label(mark,"✦",zero,full,22,ice)
-    glyph.TextXAlignment=Enum.TextXAlignment.Center
-    local brand=label(head,"",px(62,9),px(255,24),17)
-    brand.Font=Enum.Font.GothamBold
-    local desc=label(head,"",px(62,32),px(255,17),12,soft)
-    local heading=label(head,"",px(320,10),px(377,40),16,ice)
-    heading.TextXAlignment=Enum.TextXAlignment.Right
-    local hide=button(head,"−",px(714,13),px(36,34))
-    hide.BackgroundColor3=white
-    hide.BackgroundTransparency=.89
-    local show=button(overlay,"✦",dim(0,14,.45,0),px(46,46),ice)
-    show.BackgroundColor3=deep
-    show.BackgroundTransparency=.12
-    show.TextSize=24
-    edge(show,.55)
-    show.Visible=false
-    function ui.Toggle()
-        ui.Visible(not root.Enabled)
-    end
-    function ui.Visible(value)
-        root.Enabled=value
-        show.Visible=not value
-        getgenv().UIToggled=value
-    end
-    hide.Activated:Connect(function() ui.Visible(false) end)
-    show.Activated:Connect(function() ui.Visible(true) end)
-    local notices=make("Frame",overlay,{Position=dim(1,-12,1,-12),AnchorPoint=Vector2.new(1,1),Size=dim(0,305,1,-24),BackgroundTransparency=1})
-    stack(notices,8).VerticalAlignment=Enum.VerticalAlignment.Bottom
-    function ui.CreateNoti(opt)
-        local card=panel(notices,zero,dim(1,0,0,0),deep,.06,13)
-        edge(card,.74)
-        card.AutomaticSize=Enum.AutomaticSize.Y
-        label(card,opt.Title,px(14,6),dim(1,-28,0,23),14,ice)
-        local body=label(card,opt.Desc,px(14,31),dim(1,-28,0,22),13)
-        body.AutomaticSize=Enum.AutomaticSize.Y
-        make("UIPadding",card,{PaddingBottom=UDim.new(0,10)})
-        task.delay(tonumber(opt.ShowTime) or 5,function() card:Destroy() end)
-        return card
-    end
-    local moving, binding, changed, ended, began
-    local function pointer(obj,update,finish)
-        obj.Active=true
-        obj.InputBegan:Connect(function(i)
-            local kind=i.UserInputType
-            if kind~=Enum.UserInputType.Touch and kind~=Enum.UserInputType.MouseButton1 then return end
-            moving={first=i,update=update,finish=finish}
-            update(i.Position,true)
-        end)
-    end
-    changed=input.InputChanged:Connect(function(i)
-        if moving and (i==moving.first or (moving.first.UserInputType==Enum.UserInputType.MouseButton1 and i.UserInputType==Enum.UserInputType.MouseMovement)) then
-            moving.update(i.Position,false)
-        end
-    end)
-    ended=input.InputEnded:Connect(function(i)
-        if moving and i==moving.first then
-            local f=moving.finish
-            moving=nil
-            if f then f() end
-        end
-    end)
-    root.Destroying:Connect(function()
-        changed:Disconnect()
-        ended:Disconnect()
-        if began then began:Disconnect() end
-        overlay:Destroy()
-    end)
-    local start,origin
-    pointer(head,function(p,first)
-        if first then start=p; origin=win.Position end
-        local d=p-start
-        local bounds=(root.AbsoluteSize-win.AbsoluteSize)*.5
-        local x,y=math.max(bounds.X,0),math.max(bounds.Y,0)
-        win.Position=dim(.5,math.clamp(origin.X.Offset+d.X,-x,x),.5,math.clamp(origin.Y.Offset+d.Y,-y,y))
-    end)
-    panel(win,px(14,59),px(738,1),white,.83)
-    panel(win,px(208,73),px(1,396),white,.87)
-    local nav=scroll(win,px(12,73),px(190,398))
-    local current,active
-    function ui.CreateMain(config)
-        brand.Text=config.Title
-        desc.Text=config.Desc
-        local main={}
-        function main.CreatePage(info)
-            local page={}
-            local tab=button(nav,info.Page_Name,zero,dim(1,-7,0,40),soft)
-            tab.BackgroundColor3=ice
-            local content=scroll(win,px(224,70),px(529,400))
-            content.Visible=false
-            tab.AutomaticSize=Enum.AutomaticSize.Y
-            local function selectPage()
-                if active then active.TextColor3=soft; animate(active,{BackgroundTransparency=1}); current.Visible=false end
-                active,current=tab,content
-                tab.TextColor3=ice
-                animate(tab,{BackgroundTransparency=.83})
-                content.Visible=true
-                heading.Text=info.Page_Title
-            end
-            tab.Activated:Connect(selectPage)
-            if not current then selectPage() end
-            function page.CreateSection(name)
-                local section={}
-                local group=panel(content,zero,dim(1,-9,0,0),white,1)
-                group.AutomaticSize=Enum.AutomaticSize.Y
-                stack(group,6)
-                label(group,name,zero,dim(1,0,0,32),15,ice)
-                local function row(c,kind,space)
-                    local box=panel(group,zero,dim(1,0,0,0),white,.924,11)
-                    box.AutomaticSize=Enum.AutomaticSize.Y
-                    edge(box,.91)
-                    stack(box,0)
-                    local top=panel(box,zero,dim(1,0,0,46),white,1)
-                    top.AutomaticSize=Enum.AutomaticSize.Y
-                    local copy=panel(top,px(13,0),dim(1,-space-25,0,0),white,1)
-                    copy.AutomaticSize=Enum.AutomaticSize.Y
-                    stack(copy,2)
-                    make("UIPadding",copy,{PaddingTop=UDim.new(0,10),PaddingBottom=UDim.new(0,10)})
-                    local title=label(copy,c.Title,zero,dim(1,0,0,26),14)
-                    title.AutomaticSize=Enum.AutomaticSize.Y
-                    if c.Desc and c.Desc~="" then
-                        label(copy,c.Desc,zero,dim(1,0,0,16),12,soft).AutomaticSize=Enum.AutomaticSize.Y
-                    end
-                    local api={}
-                    local state={type=kind,Page_Name=info.Page_Name,Section_Name=name,FunctionCreate=api,value=c.Default}
-                    ui.Options[c.Title]=state
-                    return api,state,box,top,title
-                end
-                local function setter(api,fn)
-                    api.SetValue=function(a,b) if a==api then return fn(b) end return fn(a) end
-                end
-                function section.CreateLabel(c)
-                    local api,state,_,_,title=row(c,"textlabel",0)
-                    setter(api,function(v) title.Text=tostring(v); state.text=title.Text end)
-                    api.SetText=api.SetValue
-                    api.GetText=function() return title.Text end
-                    return api
-                end
-                function section.CreateButton(c,cb)
-                    local api,_,_,top=row(c,"button",36)
-                    label(top,"↗",dim(1,-34,0,0),px(30,46),20,ice)
-                    local hit=button(top,"",zero,full)
-                    hit.BackgroundColor3=ice
-                    hit.MouseEnter:Connect(function() animate(hit,{BackgroundTransparency=.88}) end)
-                    hit.MouseLeave:Connect(function() animate(hit,{BackgroundTransparency=1}) end)
-                    hit.Activated:Connect(function() cb() end)
-                    return api
-                end
-                function section.CreateToggle(c,cb)
-                    local api,state,_,top=row(c,"toggle",58)
-                    local rail=panel(top,dim(1,-59,0,11),px(46,24),deep,0,12)
-                    local knob=panel(rail,px(3,3),px(18,18),white,0,9)
-                    state.value=nil
-                    setter(api,function(v)
-                        v=v==true
-                        if state.value==v then return end
-                        local initial=state.value==nil
-                        state.value=v
-                        animate(rail,{BackgroundColor3=v and ice or deep})
-                        animate(knob,{Position=px(v and 25 or 3,3),BackgroundColor3=v and deep or soft})
-                        if not initial or v then cb(v) end
-                    end)
-                    api.SetStage=api.SetValue
-                    button(top,"",zero,full).Activated:Connect(function() api.SetValue(not state.value) end)
-                    api.SetValue(c.Default)
-                    return api
-                end
-                local function field(parent,p,size)
-                    local b=label(parent,"",p,size,14,white,"TextBox")
-                    b.TextXAlignment=Enum.TextXAlignment.Center
-                    b.TextWrapped=false
-                    b.ClipsDescendants=true
-                    b.BackgroundColor3=deep
-                    b.BackgroundTransparency=.26
-                    return round(b,8)
-                end
-                function section.CreateBox(c,cb)
-                    local api,state,_,top=row(c,"box",224)
-                    local box=field(top,dim(1,-230,0,6),px(218,34))
-                    box.PlaceholderText=c.Placeholder or "…"
-                    box.Text=tostring(c.Default or "")
-                    setter(api,function(v)
-                        if c.Number then v=tonumber(v) end
-                        if v==nil then box.Text=tostring(state.value or ""); return end
-                        state.value=v
-                        box.Text=tostring(v)
-                        cb(v)
-                    end)
-                    box.FocusLost:Connect(function() api.SetValue(box.Text) end)
-                    return api
-                end
-                function section.CreateBind(c,cb)
-                    local api,state,_,top=row(c,"bind",145)
-                    local key=button(top,"",dim(1,-150,0,6),px(138,34),ice)
-                    key.BackgroundColor3=deep
-                    key.BackgroundTransparency=.25
-                    setter(api,function(v) state.value=v; key.Text=v.Name end)
-                    api.SetValue(c.Key)
-                    key.Activated:Connect(function() binding=true; key.Text="…" end)
-                    began=input.InputBegan:Connect(function(i,used)
-                        if i.KeyCode==Enum.KeyCode.Unknown or input:GetFocusedTextBox() then return end
-                        if binding then
-                            binding=false
-                            api.SetValue(i.KeyCode==Enum.KeyCode.Escape and state.value or i.KeyCode)
-                        elseif not used and i.KeyCode==state.value and overlay.Enabled then cb() end
-                    end)
-                    return api
-                end
-                local function slider(parent,c,state,cb)
-                    local lo,hi=tonumber(c.Min) or 0,tonumber(c.Max) or 100
-                    local step=c.Step or (c.Precise and .01 or 1)
-                    state.min,state.max,state.step=lo,hi,step
-                    local track=panel(parent,dim(1,-245,0,4),px(155,38),deep,1)
-                    local line=panel(track,px(4,16),px(147,6),deep,.2)
-                    local fill=panel(line,zero,full,ice,0)
-                    panel(fill,dim(1,-6,0,-4),px(14,14),white,0)
-                    local num=field(parent,dim(1,-80,0,7),px(69,32))
-                    local function set(v,silent)
-                        v=tonumber(v) or state.value or lo
-                        v=math.clamp(math.round(v/step)*step,lo,hi)
-                        v=tonumber(string.format("%.4f",v))
-                        state.value=v
-                        num.Text=tostring(v)
-                        fill.Size=dim((v-lo)/math.max(.0001,hi-lo),0,1,0)
-                        if not silent then cb(v) end
-                    end
-                    set(tonumber(c.Default) or lo,true)
-                    num.FocusLost:Connect(function() set(num.Text) end)
-                    pointer(track,function(p)
-                        set(lo+(hi-lo)*(p.X-line.AbsolutePosition.X)/math.max(1,line.AbsoluteSize.X),true)
-                    end,function() cb(state.value) end)
-                    return set
-                end
-                function section.CreateSlider(c,cb)
-                    local api,state,_,top=row(c,"slider",245)
-                    setter(api,slider(top,c,state,cb))
-                    return api
-                end
-                function section.CreateDropdown(c,cb)
-                    local kind=c.Slider and "slider_dropdown" or c.Priority and "priority_dropdown" or c.Selected and "multi_toggle" or "dropdown"
-                    local api,state,box,top=row(c,kind,204)
-                    local summary=button(top,"",dim(1,-210,0,6),px(198,34),ice)
-                    summary.BackgroundColor3=deep
-                    summary.BackgroundTransparency=.28
-                    summary.TextWrapped=false
-                    summary.TextTruncate=Enum.TextTruncate.AtEnd
-                    local tray=panel(box,zero,dim(1,0,0,0),deep,1)
-                    tray.Visible=false
-                    tray.AutomaticSize=Enum.AutomaticSize.Y
-                    stack(tray,4)
-                    make("UIPadding",tray,{PaddingLeft=UDim.new(0,9),PaddingRight=UDim.new(0,9),PaddingBottom=UDim.new(0,9)})
-                    local search
-                    if c.Search then
-                        search=field(tray,zero,dim(1,0,0,34))
-                        search.PlaceholderText=getgenv().__BF_UiVietnamese and "Tìm kiếm…" or "Search…"
-                    end
-                    local items=scroll(tray,zero,dim(1,0,0,0))
-                    local entries,sub={},{}
-                    if c.Selected or c.Priority or c.Slider then
-                        state.value=type(c.Default)=="table" and table.clone(c.Default) or {}
-                    end
-                    local function filter()
-                        local n=0
-                        local query=search and search.Text:lower() or ""
-                        for _,e in ipairs(entries) do
-                            e.obj.Visible=string.find(tostring(e.key):lower(),query,1,true)~=nil
-                            if e.obj.Visible then n=n+1 end
-                        end
-                        items.Size=dim(1,0,0,math.min(194,n*(c.Slider and 53 or 41)))
-                        items.CanvasPosition=Vector2.zero
-                    end
-                    local function paint()
-                        local count=0
-                        for _,e in ipairs(entries) do
-                            if not c.Slider then
-                                local rank=c.Priority and table.find(state.value,e.key)
-                                local on=rank or (c.Selected and state.value[e.key]) or state.value==e.key
-                                if on then count=count+1 end
-                                e.obj.Text=(rank and tostring(rank)..". " or on and "✓  " or "")..tostring(e.key)
-                                e.obj.TextColor3=on and ice or soft
-                                e.obj.BackgroundTransparency=on and .85 or .96
-                            end
-                        end
-                        local s=state.value
-                        if c.Slider then local names={}
-                            for _,entry in ipairs(entries) do table.insert(names,tostring(entry.key)) end
-                            s=table.concat(names,"  /  ")
-                        elseif c.Selected or c.Priority then s=tostring(count).." / "..tostring(#entries) end
-                        summary.Text=(tray.Visible and "⌃   " or "⌄   ")..tostring(s or "…")
-                    end
-                    setter(api,function(v)
-                        if c.Slider then
-                            for k,val in pairs(v) do if sub[k] then sub[k](val) end end
-                        elseif c.Selected then
-                            if type(v)~="table" then return end
-                            for _,e in ipairs(entries) do
-                                local on=v[e.key]==true or table.find(v,e.key)~=nil
-                                if state.value[e.key]~=on then state.value[e.key]=on; cb(e.key,on) end
-                            end
-                        elseif c.Priority then
-                            if type(v)~="table" then return end
-                            state.value=table.clone(v)
-                            cb(table.clone(v))
-                        else
-                            state.value=v
-                            cb(v)
-                        end
-                        paint()
-                    end)
-                    function api:SetSubValue(k,v) if sub[k] then sub[k](v) end end
-                    function api:GetNewList(list)
-                        for _,e in ipairs(entries) do e.obj:Destroy() end
-                        entries,sub={},{}
-                        state.list=table.clone(list or {})
-                        local keys={}
-                        for k,v in pairs(state.list) do
-                            local key=k
-                            if type(k)=="number" and not c.Slider and type(v)~="boolean" then key=v end
-                            table.insert(keys,key)
-                        end
-                        if #state.list==0 then
-                            table.sort(keys,function(a,b) return tostring(a)<tostring(b) end)
-                        end
-                        for _,key in ipairs(keys) do
-                            local obj
-                            if c.Slider then
-                                local opt=table.clone(list[key])
-                                obj=panel(items,zero,dim(1,-6,0,46),white,.95)
-                                label(obj,opt.Title,px(12,0),px(165,46),14)
-                                local meta={}
-                                sub[key]=slider(obj,opt,meta,function(v)
-                                    state.value[key]=v
-                                    opt.Default=v
-                                    cb(key,table.clone(opt))
-                                end)
-                                state.list[key]=meta
-                                state.value[key]=meta.value
-                            else
-                                if c.Selected and state.value[key]==nil then state.value[key]=list[key]==true end
-                                obj=button(items,"",zero,dim(1,-6,0,34))
-                                obj.BackgroundColor3=ice
-                                obj.Activated:Connect(function()
-                                    if c.Priority then
-                                        local nextList=table.clone(state.value)
-                                        local index=table.find(nextList,key)
-                                        if index then table.remove(nextList,index) else table.insert(nextList,key) end
-                                        api.SetValue(nextList)
-                                    elseif c.Selected then
-                                        state.value[key]=not state.value[key]
-                                        cb(key,state.value[key])
-                                        paint()
-                                    else
-                                        tray.Visible=false
-                                        api.SetValue(key)
-                                    end
-                                end)
-                            end
-                            table.insert(entries,{key=key,obj=obj})
-                        end
-                        filter()
-                        paint()
-                    end
-                    if search then search:GetPropertyChangedSignal("Text"):Connect(filter) end
-                    button(top,"",zero,full).Activated:Connect(function()
-                        tray.Visible=not tray.Visible
-                        paint()
-                    end)
-                    api:GetNewList(c.List)
-                    return api
-                end
-                return section
-            end
-            return page
-        end
-        return main
-    end
-    return ui
-end)()
+BFBoot("Downloading the UI library");
+local str8, v13;
+for _i = 1, 5 do
+	local ok2, result2 = pcall(function()
+		return loadstring(game:HttpGet("https://raw.githubusercontent.com/Kuro2112/app-hoc-tieng-trung-dthu/refs/heads/main/oldesttrick.luau"))();
+	end);
+	if ok2 and result2 then
+		v13 = result2;
+		break;
+	end;
+	str8 = "attempt " .. _i .. ": " .. tostring(ok2 and "library returned nil" or result2);
+	task.wait(2);
+end;
+assert(v13, "[Banana Cat Hub] UI library could not be loaded: " .. tostring(str8));
 BFNotify = function(arg)
 	return v13.CreateNoti(arg);
 end;
@@ -2028,7 +1011,7 @@ if getgenv().__BF_UiVietnamese then
 	end;
 	fn17();
 end;
-getgenv().__BF_MARK("Glass UI ready");
+getgenv().__BF_MARK("UI library downloaded");
 BFBoot("Building the menu");
 Main = v13.CreateMain({ Title = "Banana Cat Hub v2", Desc = " V2- Blox Fruit" });
 local tbl4 = {};
@@ -2141,9 +1124,6 @@ getgenv().tablefruitausea3 = {};
 whitelistedfruit = {};
 TableDevilFruit = {};
 CheapFruitPrice = {};
-if type(str6) ~= "string" or str6 ~= "route:mainbf:d3b34521ffde9904b7d17672a9d61c76" then
-	return fn2("Script updated. Please execute the latest version.");
-end;
 local v15, v16, fn20, n7, tbl7, tbl8;
 local imageLabel, ReplicatedStorage2, fn21, tbl9, CombatUtil, v17;
 local v18, v19, v20, v21, flag12, v22;
@@ -28706,6 +27686,8 @@ end;
 Webhookprofile = function()
 	local tbl26 = {
 		Color = 16776960,
+		BannerURL = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg",
+		AvatarURL = "https://images-ext-1.discordapp.net/external/9LSZu__Uvs7I0N8MWag-JmwF2iT-pHCHSe2UdixGEXQ/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1262364141968949308/a_0c5fb64e2cbb35d029d73b44576c6a60.gif",
 		Username = "Binini Hub",
 		Title = "<:bananacon:1261744974534541352>  Banana Hub Notification <:bananacon:1261744974534541352>",
 		FooterText = "Binini Hub",
@@ -28864,6 +27846,7 @@ Webhookprofile = function()
 	local v50 = fn45(fn44(" Username : " .. tbl27.Name .. ",\n Level : " .. tostring(tbl27.Level) .. ",\n Race : " .. tbl27.Race .. " " .. tbl27.RaceVer .. ",\n Fruits : " .. tbl27.FruitText .. " ", tbl26.MaxDescLen), tbl26.MaxDescLen);
 	local tbl28 = {
 		username = tbl26.Username,
+		avatar_url = tbl26.AvatarURL,
 		embeds = {
 			{
 				title = tbl26.Title,
@@ -28887,6 +27870,7 @@ Webhookprofile = function()
 						inline = false,
 					},
 				},
+				thumbnail = { url = tbl26.BannerURL },
 				timestamp = fn49(),
 			},
 		},
@@ -29282,7 +28266,14 @@ GUISettingSection.CreateButton({ Title = "Copy Config" }, function()
 	v13.CreateNoti({ Title = "Banana Cat Hub", Desc = "Successfully Copy Config", ShowTime = 5 });
 end);
 GUISettingSection.CreateBind({ Title = "Toggle GUI", Key = Enum.KeyCode.LeftControl }, function()
-    v13.Toggle()
+	getgenv().UIToggled = not getgenv().UIToggled;
+	if game.CoreGui:FindFirstChild("Nousigi Hub GUI") then
+		for _, child in ipairs(game.CoreGui:GetChildren()) do
+			if child.Name == "Nousigi Hub GUI" then
+				child.Enabled = getgenv().UIToggled;
+			end;
+		end;
+	end;
 end);
 spawn(function()
 	pcall(function()
@@ -30057,6 +29048,20 @@ task.spawn(loadstring([[if not game.ReplicatedStorage:FindFirstChild("ReservedSe
         )
         return v1028
     end
+    local urlmirage =
+        "https://discord.com/api/webhooks/1363243955394711724/cY0StWp1frfG351Fgj3OvrMR_8MiXRPyIIHjfVMLEAW0WO0an5fjl9wjIiYtbfnfVGc_"
+    local urlfullmoon =
+        "https://discord.com/api/webhooks/1355139604134756382/fvlkuqGeE4YNmsDjOujUcWrbJoS3dWH3jFAfoGuLsQ3AXbf70yjwue7QEOQXbdNavaN6"
+    local urlprehistoric =
+        "https://discord.com/api/webhooks/1317963773285502978/U8zxHZGNe7i0AY_GYnmc4XPnsK3rwBskd38fh3JxeDqG0BFf7l8thIZ4cbHSGQUlC1Ib"
+    local urlmoon =
+        "https://discord.com/api/webhooks/1116667865702080543/LaMhWpoCJG7xgEZrS8mjOsl2f0_PCdUkCKod3DQ3yPOgwkAnymMXQQ3Bahc2lLB8G0Dw"
+    local urlboss =
+        "https://discord.com/api/webhooks/1146760486386409524/50OYHy8tKdO4c69shM16d0ZEOxd21RmfwWd3eog_0AX1yVKkEV2_wZOrLe9Tj-LwzGQn"
+    local urlsword =
+        "https://discord.com/api/webhooks/1293189899809194034/P15x0UZNvWMvta131qCzHaWIVF4Gu37VhNn97EOlZt2c7TNhkFNtDXEXDzsZVEuW4Ez6"
+    local urlhaki =
+        "https://discord.com/api/webhooks/1293189990091587674/9BDNjHzROHMLrWFKS9OHTCqxX_UOTKYDOBR9DsOUvl3dEerwO4yeJyCEinIL6gYxqE6h"
     local function encodeBase64(str)
         local b64chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
         local result = ""
@@ -30309,6 +29314,9 @@ task.spawn(loadstring([[if not game.ReplicatedStorage:FindFirstChild("ReservedSe
                                 ["text"] = "Banana Hub",
                             },
                             ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%SZ"),
+                            ["thumbnail"] = {
+                                ["url"] = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg?ex=6697a806&is=66965686&hm=e0bd7cbb8460651cc19481bf516ede631dc881b52dcebd9ab54791c37d5dc893&",
+                            },
                         },
                     },
                 }
@@ -30383,6 +29391,7 @@ task.spawn(loadstring([[if not game.ReplicatedStorage:FindFirstChild("ReservedSe
                     })
                 end
                 -- local DataCallBack = ExploitReq({
+                --     Url = urlboss,
                 --     Method = 'POST',
                 --     Headers = {
                 --         ["Content-Type"] = "application/json"
@@ -30473,6 +29482,9 @@ task.spawn(loadstring([[if not game.ReplicatedStorage:FindFirstChild("ReservedSe
                                 ["text"] = "Banana Hub",
                             },
                             ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%SZ"),
+                            ["thumbnail"] = {
+                                ["url"] = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg?ex=6697a806&is=66965686&hm=e0bd7cbb8460651cc19481bf516ede631dc881b52dcebd9ab54791c37d5dc893&",
+                            },
                         },
                     },
                 }
@@ -30530,6 +29542,9 @@ task.spawn(loadstring([[if not game.ReplicatedStorage:FindFirstChild("ReservedSe
                                 ["text"] = "Banana Hub",
                             },
                             ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%SZ"),
+                            ["thumbnail"] = {
+                                ["url"] = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg?ex=6697a806&is=66965686&hm=e0bd7cbb8460651cc19481bf516ede631dc881b52dcebd9ab54791c37d5dc893&",
+                            },
                         },
                     },
                 }
@@ -30699,6 +29714,9 @@ task.spawn(loadstring([[if not game.ReplicatedStorage:FindFirstChild("ReservedSe
                                             ["text"] = "Banana Hub",
                                         },
                                         ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%SZ"),
+                                        ["thumbnail"] = {
+                                            ["url"] = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg?ex=6697a806&is=66965686&hm=e0bd7cbb8460651cc19481bf516ede631dc881b52dcebd9ab54791c37d5dc893&",
+                                        },
                                     },
                                 },
                             }
@@ -30782,6 +29800,9 @@ task.spawn(loadstring([[if not game.ReplicatedStorage:FindFirstChild("ReservedSe
                                             ["text"] = "Banana Hub",
                                         },
                                         ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%SZ"),
+                                        ["thumbnail"] = {
+                                            ["url"] = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg?ex=6697a806&is=66965686&hm=e0bd7cbb8460651cc19481bf516ede631dc881b52dcebd9ab54791c37d5dc893&",
+                                        },
                                     },
                                 },
                             }
@@ -30850,6 +29871,9 @@ task.spawn(loadstring([[if not game.ReplicatedStorage:FindFirstChild("ReservedSe
                                             ["text"] = "Banana Hub",
                                         },
                                         ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%SZ"),
+                                        ["thumbnail"] = {
+                                            ["url"] = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg?ex=6697a806&is=66965686&hm=e0bd7cbb8460651cc19481bf516ede631dc881b52dcebd9ab54791c37d5dc893&",
+                                        },
                                     },
                                 },
                             }
@@ -30861,6 +29885,7 @@ task.spawn(loadstring([[if not game.ReplicatedStorage:FindFirstChild("ReservedSe
                                 ["fullmoonin"] = (Clock >= 12 and Clock < 18) and math.ceil(18 - Clock) or 0,
                                 ["fullmoonendsin"] = math.ceil((5 - Clock) % 24),
                             })
+                            local urlwebhookmoon = urlmoon
                             if namemoon() == "Time To End ⛅" then
                                 SendWebhookViaAPI("fullmoon_log", Message, {
                                     enabled = true, -- Set to true to use proxy
